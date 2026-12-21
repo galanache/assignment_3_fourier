@@ -1,0 +1,11 @@
+{
+  "name": "assignment-3-fourier",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/core/**/*.js\" --test-coverage-include=\"src/services/**/*.js\" --test-coverage-include-all --test-coverage-lines=99 --test-coverage-branches=99"
+  }
+}
