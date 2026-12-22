@@ -4,9 +4,11 @@ An independent implementation of Problem Solving Methods Assignment 3: using Fou
 
 ## Status
 
-Initial math-only increment: immutable complex numbers, elementary arithmetic and finite-number checks. **The FFT and the visual application are not implemented yet.**
+The math core contains immutable complex numbers, elementary arithmetic, a direct discrete Fourier transform (DFT), and a recursive radix-2 FFT and inverse FFT. **The visual application is not implemented yet.**
 
-Verified initial increment: 7 tests passed; 100% measured line and branch coverage of the current math implementation.
+The DFT uses the negative-angle forward convention and accepts any non-empty array of `Complex` values. The FFT uses the same convention, splitting even and odd samples recursively and combining them with complex rotations in O(n log n) time; FFT and inverse FFT require a power-of-two sample count. IFFT uses conjugation and divides by the sample count. Transforms do not mutate their inputs; extreme input whose arithmetic overflows is rejected by the finite-number checks.
+
+Verified on December 22, 2026: 13 tests passed; 100% measured line and branch coverage of the current math implementation. FFT matches the independent direct DFT and round-trip IFFT recovers the input to floating-point tolerance.
 
 ## Reproduce the current tests
 
@@ -36,7 +38,7 @@ The coverage command enforces 99% line and branch coverage of the math and servi
 ## Next steps
 
 - [x] Complex arithmetic.
-- [ ] Implement and independently test the radix-2 FFT and inverse FFT, including a direct DFT reference for small inputs.
+- [x] Implement and independently test the radix-2 FFT and inverse FFT, including a direct DFT reference for small inputs.
 - [ ] Polynomial multiplication, two-dimensional FFT and convolution benchmark.
 - [ ] Contour extraction, epicycle drawing, audio processing, approximate source separation and image compression.
 - [ ] Browser interface, integration tests, complete documentation, coverage reports and study guide.
